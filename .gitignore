@@ -1,0 +1,11 @@
+# Render scratch: transcript, audio stems, frames, previews and the raw render (rebuilt by `wb build`)
+processing/*/build/
+
+# Python bytecode
+__pycache__/
+
+# OS
+.DS_Store
+
+# Claude Code per-machine settings
+.claude/settings.local.json

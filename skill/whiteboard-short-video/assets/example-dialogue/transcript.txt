@@ -1,0 +1,41 @@
+PROJECT   processing/ipo-oversubscribed-easy-money
+DURATION  49.933 s  (1498 frames at 30 fps)   LANGUAGE en
+
+S1     0.40 –   3.58   Bro, this IPO is 50 times oversubscribed.
+       Bro,@0.4  this@1.06  IPO@1.3  is@1.6  50@1.96  times@2.28  oversubscribed.@2.74
+S2     3.90 –   5.28   Easy money on listing day, right?
+       Easy@3.9  money@4.18  on@4.42  listing@4.62  day,@4.86  right?@5.12
+S3     5.63 –   8.17   Hold on bro, do you even know what this company does?
+       Hold@5.63  on@5.85  bro,@6.01  do@6.47  you@6.65  even@6.81  know@7.01  what@7.13  this@7.31  company@7.51  does?@7.81
+S4     8.50 –   9.46   Uh, no.
+       Uh,@8.5  no.@9.08
+S5     9.78 –  11.94   Wait, what even is an IPO?
+       Wait,@9.78  what@10.32  even@10.52  is@10.82  an@11.38  IPO?@11.6
+S6    12.50 –  15.08   A private company selling shares to the public for the first time.
+       A@12.5  private@12.64  company@12.96  selling@13.3  shares@13.54  to@13.8  the@14.02  public@14.1  for@14.32  the@14.54  first@14.66  time.@14.86
+S7    15.20 –  16.88   Buy some, you own a tiny piece.
+       Buy@15.2  some,@15.48  you@15.84  own@16.0  a@16.16  tiny@16.32  piece.@16.56
+S8    17.26 –  20.48   Nice, I'll buy one share for $100 to test it.
+       Nice,@17.26  I'll@18.0  buy@18.22  one@18.36  share@18.64  for@18.84  $100@19.08  to@19.56  test@19.96  it.@20.18
+S9    20.79 –  21.25   You can't.
+       You@20.79  can't.@20.93
+S10   21.43 –  24.67   You have to apply for a full lot, around 15 ,000.
+       You@21.43  have@21.55  to@21.75  apply@21.91  for@22.13  a@22.37  full@22.55  lot,@22.73  around@23.19  15@23.43  ,000.@23.85
+S11   24.77 –  27.19   So I pay $15 ,000 and get the shares?
+       So@24.77  I@24.93  pay@25.09  $15@25.39  ,000@25.85  and@26.41  get@26.61  the@26.79  shares?@26.99
+S12   27.71 –  29.09   Nope, the money's just blocked.
+       Nope,@27.71  the@28.13  money's@28.31  just@28.61  blocked.@28.85
+S13   29.47 –  33.39   Shares come only if you win the lottery, and at this demand, most people get nothing.
+       Shares@29.47  come@29.73  only@29.97  if@30.33  you@30.49  win@30.63  the@30.75  lottery,@30.89  and@31.45  at@31.61  this@31.81  demand,@31.99  most@32.55  people@32.63  get@32.89  nothing.@33.09
+S14   33.86 –  35.96   But if I get them, profit's guaranteed, right?
+       But@33.86  if@33.96  I@34.04  get@34.18  them,@34.36  profit's@34.86  guaranteed,@35.18  right?@35.9
+S15   36.43 –  37.13   Not at all.
+       Not@36.43  at@36.71  all.@36.91
+S16   37.27 –  38.21   Remember Paytm?
+       Remember@37.27  Paytm?@37.67
+S17   38.37 –  42.97   India's biggest IPO at the time, and it closed 27 % below its issue price on day 1.
+       India's@38.37  biggest@38.75  IPO@39.01  at@39.29  the@39.47  time,@39.61  and@39.97  it@40.13  closed@40.31  27@40.45  %@41.01  below@41.27  its@41.51  issue@41.77  price@41.89  on@42.13  day@42.25  1.@42.43
+S18   43.15 –  45.19   Hype shows demand, not value.
+       Hype@43.15  shows@43.45  demand,@43.99  not@44.63  value.@44.87
+S19   45.47 –  47.35   Study the business first, follow for more.
+       Study@45.47  the@45.73  business@45.93  first,@46.15  follow@46.65  for@46.85  more.@47.09

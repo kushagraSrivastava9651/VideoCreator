@@ -1,0 +1,27 @@
+PROJECT   processing/starlink-musk-vs-ambani
+DURATION  42.533 s  (1276 frames at 30 fps)   LANGUAGE en
+
+S1     0.40 –   2.66   Can Elon Musk challenge Mukesh Ambani in India?
+       Can@0.4  Elon@0.6  Musk@0.9  challenge@1.12  Mukesh@1.5  Ambani@1.84  in@2.12  India?@2.34
+S2     3.22 –   7.42   Starlink has been waiting for approval to launch in India for years.
+       Starlink@3.22  has@4.08  been@4.24  waiting@4.46  for@4.78  approval@5.08  to@5.82  launch@5.98  in@6.22  India@6.36  for@6.88  years.@7.06
+S3     8.00 –  13.70   On October 7th, Musk accused powerful business groups of blocking Starlink to protect their business.
+       On@8.0  October@8.14  7th,@8.5  Musk@9.14  accused@9.38  powerful@9.86  business@10.42  groups@10.82  of@11.3  blocking@11.54  Starlink@11.86  to@12.36  protect@12.64  their@13.0  business.@13.24
+      … pause 0.6 s …
+S4    14.30 –  19.24   The next day he asked if Starlink is available in 165 countries, why not India?
+       The@14.3  next@14.5  day@14.68  he@14.82  asked@15.02  if@15.54  Starlink@15.66  is@16.02  available@16.24  in@16.54  165@16.84  countries,@17.78  why@18.5  not@18.68  India?@18.88
+      … pause 0.6 s …
+S5    19.84 –  22.78   He even sarcastically called him Prime Minister Ambani.
+       He@19.84  even@20.02  sarcastically@20.26  called@20.92  him@21.2  Prime@21.54  Minister@21.8  Ambani.@22.22
+S6    23.36 –  26.02   But the Indian government says these claims are baseless.
+       But@23.36  the@23.5  Indian@23.68  government@23.82  says@24.12  these@24.76  claims@25.04  are@25.3  baseless.@25.58
+S7    26.50 –  30.76   It says Starlink and its competitors are all waiting for security clearances.
+       It@26.5  says@26.58  Starlink@27.32  and@27.72  its@27.92  competitors@28.12  are@28.5  all@28.78  waiting@28.88  for@29.12  security@29.42  clearances.@29.86
+S8    31.06 –  31.98   Here's the big question.
+       Here's@31.06  the@31.28  big@31.4  question.@31.54
+S9    32.52 –  37.32   If Starlink enters India, internet competition could increase and prices might come down.
+       If@32.52  Starlink@32.72  enters@33.12  India,@33.4  internet@34.02  competition@34.42  could@34.88  increase@35.12  and@35.78  prices@36.02  might@36.36  come@36.66  down.@36.88
+S10   37.70 –  40.64   Would you switch from Jio or Airtel to Starlink?
+       Would@37.7  you@37.84  switch@38.1  from@38.46  Jio@38.78  or@39.28  Airtel@39.54  to@39.86  Starlink?@40.04
+S11   40.92 –  41.46   Comment below.
+       Comment@40.92  below.@41.16
