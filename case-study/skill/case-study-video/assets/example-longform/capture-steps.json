@@ -1,0 +1,5 @@
+[{"scroll": 322}, {"wait": 800},
+ {"tap": {"role": "button", "name": "Edit Monthly Investment"}}, {"wait": 350}, {"clear": true},
+ {"type": "10000", "delay": 210}, {"key": "Enter"}, {"wait": 150}, {"scrollY": 322, "dur": 0.3}, {"wait": 1100},
+ {"scrollTo": {"text": "5Y", "offset": -150}, "dur": 1.2}, {"wait": 400},
+ {"tap": {"role": "button", "name": "5Y"}}, {"wait": 900}, {"tap": {"role": "button", "name": "15Y"}}, {"wait": 1900}]

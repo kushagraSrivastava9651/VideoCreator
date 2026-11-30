@@ -1,0 +1,34 @@
+/* DhanHelp brand tokens — the one source of colour and type for every surface: videos (engine THEME uses the same
+   values), thumbnails, channel banner, profile picture, logo. See brand/BRAND-GUIDE.md.
+   Include with <link rel="stylesheet" href="…/brand/tokens.css"> and use var(--…). */
+:root {
+  /* base */
+  --navy:       #0D1426;   /* primary background (videos' navy card, logo square #0D1627 is the same colour) */
+  --navy-2:     #18295A;   /* raised surfaces, spotlight centre */
+  --navy-3:     #0F1A3A;   /* spotlight mid */
+  --deep:       #070B16;   /* edges, vignette, darkest */
+  --ink:        #0C0C0D;   /* near-black cards (turns of the story) */
+  --paper:      #EFEDE7;   /* light editorial background */
+  --white:      #F7F5F0;   /* type on dark */
+  --muted:      #8C93A6;   /* secondary type on dark */
+
+  /* signals */
+  --yellow:     #F2C230;   /* THE brand highlight: "Help", punch words, key numbers on dark */
+  --tape:       #F7D117;   /* yellow tape labels only (black Anton capitals on it) */
+  --green:      #22C58E;   /* growth, gains, positive numbers (logo D: #2FD39A → #17B07C) */
+  --green-hi:   #2FD39A;
+  --green-lo:   #17B07C;
+  --red:        #E5383B;   /* losses, warnings, ₹0 — type on dark */
+  --red-disc:   #C8102E;   /* the photo disc, stamps, crosses */
+  --crimson:    #B0122C;   /* punch word on paper */
+
+  /* type */
+  --font-head:  'Inter';            /* 900, letter-spacing -0.045em — headlines, wordmark */
+  --font-ui:    'Inter';            /* 700 — pills, labels, UI */
+  --font-punch: 'Playfair';         /* italic 600 — the one emphasised word */
+  --font-tape:  'Anton';            /* tape labels and stamps, capitals */
+  --font-slab:  'Slab';             /* Alfa Slab One — giant numbers (₹0) */
+
+  /* the shared backdrop: navy spotlight + grain (+ vignette) */
+  --backdrop: radial-gradient(ellipse at 50% 50%, var(--navy-2) 0%, var(--navy-3) 45%, var(--deep) 100%);
+}

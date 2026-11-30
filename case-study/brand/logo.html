@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="tokens.css">
+<!-- DhanHelp logo, redrawn as a vector from input/dhanhelplogo.png (48 px).
+       ?v=profile  800 × 800 YouTube profile picture: full navy square, the mark centred inside the circle YouTube crops to
+       ?v=icon     1024 × 1024 rounded-square app icon on a transparent background -->
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<script>
+  const v = new URLSearchParams(location.search).get('v') || 'profile';
+  // the mark on the original 48-unit grid: green D, the chart line cut through it, the yellow arrow
+  const mark = `
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FD39A"/><stop offset="1" stop-color="#17B07C"/></linearGradient></defs>
+    <path d="M12.5 11 H25 C33 11 36 17.5 36 24 C36 31 31 37 24 37 H12.5 Z" fill="url(#g)"/>
+    <path d="M11 28.6 L18 21.6 L22.6 25.9 L30.2 18.6" fill="none" stroke="#0D1627" stroke-width="2.8" stroke-linejoin="miter"/>
+    <path d="M29.6 19.4 L38.6 10.6" stroke="#FBBF24" stroke-width="4.2"/>
+    <path d="M32.4 8 L41.4 8 L41.4 17 Z" fill="#FBBF24"/>`;
+  if (v === 'profile') {
+    // the mark spans x 11–41.4, y 8–37 (centre 26.2, 22.5); scale it to sit well inside the crop circle
+    const S = 800, k = 15.2, cx = 26.2, cy = 22.5;
+    document.body.innerHTML = `<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">
+      <defs><radialGradient id="bg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#18295A"/><stop offset="1" stop-color="#0D1426"/></radialGradient></defs>
+      <rect width="${S}" height="${S}" fill="url(#bg)"/>
+      <g transform="translate(${S / 2 - cx * k} ${S / 2 - cy * k}) scale(${k})">${mark}</g></svg>`;
+  } else {
+    const S = 1024;
+    document.body.innerHTML = `<svg width="${S}" height="${S}" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="11" fill="#0D1627"/>${mark}</svg>`;
+  }
+  window.BOXES = {};
+  window.READY = true;
+</script>
+</body>
+</html>

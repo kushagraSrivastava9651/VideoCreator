@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# Single entry point for the case-study-video skill (DhanHelp documentary format: long-form 16:9 and Shorts 9:16).
+#   cs new <audio> --name NAME [--landscape] [--clip 12.5-71] [--gap 0.8] [--tail 5] [--script input/NAME.txt]
+#                                        audio → input/, project → processing/NAME/, prints the timed transcript
+#                                        (input/NAME.txt is used as the script by itself: names spelled right, and a
+#                                        list of script words the transcript lacks)
+#                                        (--landscape: 1920×1080 long-form; default 1080×1920 Short; --clip cuts a stretch
+#                                        of the audio first, e.g. a Short from a long-form narration)
+#   cs find-photo "<query>" [--wiki "Article"] [--sheet x.jpg]   freely licensed photos (Commons + Openverse)
+#   cs photo <name> <file|url> --as ID [--no-cutout --color]     a photo → src/assets/photos/ID.png + credits
+#   cs find-clip "<query>" ["<query>" …]                         freely licensed footage on Commons (file + page URLs)
+#   cs clip-sheet <name> <file|url> [--every S] [--from S --to S] [--transcode 1080]   contact sheet to pick cut points
+#   cs clip <name> <file|url> --as ID --from S --dur S --shape landscape|portrait|<W>x<H> --source <page>
+#   cs capture <name> <url> --as ID --steps steps.json           a real phone screen recording of a web page (taps logged)
+#   cs cut <name> --sentence S121 [--tail 4.5] | --from S --to S   remove a stretch of narration (voice + timeline)
+#   cs data fred <SERIES> --from YYYY-MM-DD [--to …] [--every 4] real data series as a JS array (e.g. DGS10)
+#   cs check <name>                      build scenes.js, report errors and layout warnings (~2 s)
+#   cs preview <name> <times|cards|cuts|every:S> [--no-guides]  contact sheets (cards = the end of every card,
+#                                        cuts = a strip across every cut, from 0.1 s before to 0.5 s after)
+#   cs build <name> [--scale 1]          sound mix + full render + checks → output/NAME/NAME.mp4 (4K by default;
+#                                        --scale 1 = a quicker 1080p draft)
+#   cs thumbs <name> [a b c]             designed thumbnails from src/thumb.html (9:16 + 16:9, feed check)
+# The workspace is the folder this skill sits in (<workspace>/skill/<this skill>); WB_ROOT overrides it.
+set -euo pipefail
+SKILL="$(cd "$(dirname "$0")/.." && pwd -P)"
+export PENCIL_HOME="${PENCIL_HOME:-$HOME/.cache/pencil-explainer}"
+PY="$PENCIL_HOME/venv/bin/python"
+ready() { [ -x "$PY" ] && [ -d "$PENCIL_HOME/node_modules/playwright" ] && { [ "$(uname)" != "Darwin" ] || [ -x "$PENCIL_HOME/bin/cs-cutout" ]; } || bash "$SKILL/scripts/setup.sh"; }
+root() {
+  if [ -n "${WB_ROOT:-}" ]; then echo "$WB_ROOT"; return; fi
+  local d; d="$(cd "$SKILL/../.." && pwd -P)"; [ -d "$d/processing" ] && [ -d "$d/output" ] && { echo "$d"; return; }
+  echo "$PWD"
+}
+ROOT="$(root)"
+proj() { if [ -d "$1/src" ]; then (cd "$1" && pwd -P); else echo "$ROOT/processing/$1"; fi; }
+brand() { "$PY" "$SKILL/scripts/brand.py" "$ROOT" "$1"; }
+need() { [ -d "$1/src" ] || { echo "no project at $1 — run: cs new <audio> --name $(basename "$1")"; exit 1; }; }
+fresh() { cp "$SKILL/assets/engine/"{cs.js,docu.js,video.html,render.mjs,build_mix.py,iconset.js} "$1/src/"; [ -f "$1/src/clips.js" ] || echo "window.CLIPS = {};" > "$1/src/clips.js"; [ -f "$1/src/format.js" ] || echo "window.FORMAT = 'portrait';" > "$1/src/format.js"; }   # the engine is the skill's: keep it current
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  setup) bash "$SKILL/scripts/setup.sh" ;;
+  new)
+    audio="${1:?audio file}"; shift
+    name=""; rest=(); fmt="portrait"; clip=""
+    while [ $# -gt 0 ]; do case "$1" in --name) name="$2"; shift 2 ;; --landscape) fmt="landscape"; shift ;; --clip) clip="$2"; shift 2 ;; *) rest+=("$1"); shift ;; esac; done
+    [ -f "$audio" ] || { echo "audio file not found: $audio"; exit 1; }
+    base="$(basename "$audio")"; ext="${base##*.}"
+    [ -n "$name" ] || name="${base%.*}"
+    name="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
+    mkdir -p "$ROOT/input" "$ROOT/processing" "$ROOT/output"
+    kept="$ROOT/input/$name.$ext"
+    if [ -n "$clip" ]; then                      # a stretch of a longer narration (e.g. a Short cut from a long-form video)
+      ffmpeg -v error -y -ss "${clip%-*}" -to "${clip#*-}" -i "$audio" "$kept"
+    elif [ ! -e "$kept" ]; then
+      if [ "$(cd "$(dirname "$audio")" && pwd -P)/$base" != "$kept" ]; then cp -p "$audio" "$kept"; fi
+    fi
+    # the script beside the audio (input/<name>.txt) spells the names and shows dropped words — not for a --clip stretch
+    if [ -z "$clip" ] && [ -f "$ROOT/input/$name.txt" ] && [[ " ${rest[*]-} " != *" --script "* ]]; then rest+=(--script "$ROOT/input/$name.txt"); fi
+    ready
+    "$PY" "$SKILL/scripts/new_project.py" "$kept" --dir "$ROOT/processing/$name" ${rest[@]+"${rest[@]}"}
+    echo "window.FORMAT = '$fmt';" > "$ROOT/processing/$name/src/format.js"
+    brand "$ROOT/processing/$name"
+    ;;
+  find-photo) ready; "$PY" "$SKILL/scripts/find_photo.py" "$@" ;;
+  find-clip)  ready; "$PY" "$SKILL/scripts/find_clip.py" "$@" ;;
+  photo)  P="$(proj "${1:?project name}")"; shift; need "$P"; ready; "$PY" "$SKILL/scripts/photo.py" "$P" "$@" ;;
+  clip)   P="$(proj "${1:?project name}")"; shift; need "$P"; ready; "$PY" "$SKILL/scripts/clip.py" "$P" "$@" ;;
+  clip-sheet) P="$(proj "${1:?project name}")"; shift; need "$P"; ready; "$PY" "$SKILL/scripts/clip_sheet.py" "$P" "$@" ;;
+  cut)     P="$(proj "${1:?project name}")"; shift; need "$P"; ready; "$PY" "$SKILL/scripts/cut_narration.py" "$P" "$@" ;;
+  capture) P="$(proj "${1:?project name}")"; shift; need "$P"; ready; node "$SKILL/scripts/capture.mjs" "$P" "$@" ;;
+  data)
+    src="${1:?data source, e.g. fred}"; shift
+    case "$src" in fred) "$PY" "$SKILL/scripts/fred.py" "$@" ;; *) echo "unknown data source: $src (have: fred)"; exit 1 ;; esac ;;
+  check)   P="$(proj "${1:?project name}")"; need "$P"; ready; fresh "$P"; brand "$P"
+           (cd "$P" && node src/render.mjs --events)
+           exec "$PY" "$SKILL/scripts/cut_check.py" "$P" ;;   # the frame after every cut: never an empty screen
+  preview)
+    P="$(proj "${1:?project name}")"; need "$P"; ready; fresh "$P"; brand "$P"
+    times="${2:?times, e.g. cards or every:1.5}"
+    if [ "$times" = "cards" ]; then           # the end of every card (DOCU.K marks each cut in events.json)
+      (cd "$P" && node src/render.mjs --events >/dev/null)
+      times="$("$PY" -c "import json,sys; e=json.load(open(sys.argv[1])); ts=[x['t'] for x in e['sfx'] if x.get('card')]+[e['duration']]; print(','.join(str(round(ts[i+1]-0.25,2)) for i in range(len(ts)-1)))" "$P/build/events.json")"
+      [ -n "$times" ] || { echo "no card marks found — cards are marked by DOCU.K(); pass times instead"; exit 1; }
+    elif [ "$times" = "cuts" ]; then          # frames across every cut: does each new card land on something?
+      (cd "$P" && node src/render.mjs --events >/dev/null)
+      times="cuts:$("$PY" -c "import json,sys; e=json.load(open(sys.argv[1])); print(','.join(str(x['t']) for x in e['sfx'] if x.get('card') and x['t'] > 0))" "$P/build/events.json")"
+      [ "$times" != "cuts:" ] || { echo "no cuts found — cards are marked by DOCU.K()"; exit 1; }
+    fi
+    exec "$PY" "$SKILL/scripts/preview.py" "$P" "$times" "${@:3}" ;;
+  build)
+    P="$(proj "${1:?project name}")"; need "$P"; ready; name="$(basename "$P")"
+    fresh "$P"; brand "$P"
+    "$PY" "$SKILL/scripts/build.py" "$P" --name "$name.mp4" "${@:2}"
+    mkdir -p "$ROOT/output/$name"
+    cp "$P/build/$name.mp4" "$ROOT/output/$name/$name.mp4"
+    dur="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$ROOT/output/$name/$name.mp4")"
+    blk="$(ffmpeg -v info -i "$ROOT/output/$name/$name.mp4" -vf "blackdetect=d=0.1:pix_th=0.05" -an -f null - 2>&1 | "$PY" -c "import re,sys; d=float(sys.argv[1]); print(sum(1 for x in re.findall(r'black_end:([0-9.]+)', sys.stdin.read()) if float(x) < d - 0.1))" "$dur")"
+    echo "black     $blk black stretches (should be 0; a Short's closing cut to black is not counted)"
+    echo "final     $ROOT/output/$name/$name.mp4"
+    ;;
+  thumbs)
+    P="$(proj "${1:?project name}")"; need "$P"; ready; name="$(basename "$P")"; shift
+    if [ ! -f "$P/src/thumb.html" ]; then
+      cp "$SKILL/assets/templates/thumb.html" "$P/src/thumb.html"
+      echo "copied the template to $P/src/thumb.html — rewrite its variants for this video (hook, figures, photos), then run cs thumbs $name again"; exit 0
+    fi
+    out="$ROOT/output/$name/thumbnails"; mkdir -p "$out"
+    node "$SKILL/scripts/thumbs.mjs" "$P" "$out" "$@"
+    if grep -q landscape "$P/src/format.js" 2>/dev/null; then best="$out/${1:-a}-wide-16x9"; else best="$out/${1:-a}-shorts-9x16"; fi
+    cp "$best.png" "$ROOT/output/$name/$name-thumbnail.png"; cp "$best.jpg" "$ROOT/output/$name/$name-thumbnail.jpg"
+    echo "thumbnail $ROOT/output/$name/$name-thumbnail.jpg  (= ${1:-a}, the first variant, in the video's format)"
+    ;;
+  *) sed -n '2,24p' "$0" ;;
+esac

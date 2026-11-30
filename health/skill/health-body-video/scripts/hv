@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# health-body-video: the one command for the health channel's videos.
+#   hv new <name> [--audio f] [--script f] [--landscape] [--draft]   set up processing/<name>, transcribe, print the timed transcript
+#   hv check <name>                    build scenes.js headless + smoke-render 5 frames (≈3 s)
+#   hv preview <name> <times|every:N>  contact sheets of stills → processing/<name>/build/preview-*.jpg
+#   hv build <name> [--scale 1]        music + effects + full render → output/<name>/<name>.mp4  (4K unless --scale 1)
+#   hv still <name> <t> [--as thumb]   one 4K still → output/<name>/<as>.png  (thumbnail frames)
+# <name> is a project in health/processing/, or a path to one.
+set -euo pipefail
+SKILL="$(cd "$(dirname "$0")/.." && pwd)"
+WS="$(cd "$SKILL/../.." && pwd)"                      # the health/ workspace
+export PENCIL_HOME="${PENCIL_HOME:-$HOME/.cache/pencil-explainer}"
+export HV_SKILL="$SKILL" HV_WS="$WS"
+PY="$PENCIL_HOME/venv/bin/python"
+cmd="${1:-help}"; shift || true
+ready() { [ -x "$PY" ] && [ -d "$PENCIL_HOME/node_modules/playwright" ] || bash "$SKILL/scripts/setup.sh"; }
+proj() { if [ -d "$1" ]; then (cd "$1" && pwd); else echo "$WS/processing/$1"; fi; }
+case "$cmd" in
+  setup)   bash "$SKILL/scripts/setup.sh" ;;
+  new)     ready; exec "$PY" "$SKILL/scripts/new_project.py" "$@" ;;
+  check)   ready; P="$(proj "${1:?name}")"; cd "$P" && exec node src/render.mjs --events ;;
+  preview) ready; P="$(proj "${1:?name}")"; shift; exec "$PY" "$SKILL/scripts/preview.py" "$P" "$@" ;;
+  build)   ready; P="$(proj "${1:?name}")"; shift; exec "$PY" "$SKILL/scripts/build.py" "$P" "$@" ;;
+  still)   ready; P="$(proj "${1:?name}")"; shift; exec "$PY" "$SKILL/scripts/still.py" "$P" "$@" ;;
+  *)       sed -n '2,8p' "$0" ;;
+esac

@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../brand/tokens.css">
+<!-- Thumbnails for dhaba-business (Short: the 9:16 &f=v version is the main thumbnail). Audio-only: no face.
+     ?v=a|b|c — every figure is one the video says (200 plates · ₹150 · ₹9,00,000 · ₹1,85,000 · driver eats free).
+       a  white explainer poster (the user's "Economics of …" reference): "THE REAL MATHS OF / A HIGHWAY DHABA", the real
+          NH 76 dhaba counter faded into the page, handwritten callouts, thali cut-out, green "KEEPS ₹1,85,000 / MONTH" tag
+       b  hook — "THE BUS DRIVER / EATS FREE. [WHY?]" over the video's bus footage, white-rimmed thali
+       d  (v2, main) the hook as a white poster: "THIS DHABA FEEDS / BUS DRIVERS FREE", the real NH 53 dhaba, the bus cut-out, an
+          arrow to the driver's thali stamped FREE, green "STILL KEEPS ₹1,85,000 / MONTH"
+       c  money — "₹9 LAKH SOLD / ₹1,85,000 / KEPT?" over the tandoor footage, thali cut-out -->
+<style>
+  @font-face { font-family: Inter; src: url(assets/Inter.ttf); font-weight: 100 900; }
+  @font-face { font-family: Slab; src: url(assets/AlfaSlabOne.ttf); }
+  @font-face { font-family: Anton; src: url(assets/Anton.ttf); }
+  @font-face { font-family: Hand; src: url(assets/Caveat.ttf); font-weight: 400 700; }
+  @font-face { font-family: Playfair; src: url(assets/PlayfairDisplay-Italic.ttf); font-style: italic; }
+  html, body { margin: 0; overflow: hidden; background: var(--deep); }
+  #page { position: absolute; inset: 0; overflow: hidden; }
+  .a { position: absolute; white-space: nowrap; line-height: .9; }
+  .big { font-family: Inter; font-weight: 900; letter-spacing: -0.05em; color: var(--white); text-shadow: 0 8px 0 rgba(0,0,0,.35), 0 0 40px rgba(0,0,0,.45); }
+  .slab { font-family: Slab; letter-spacing: -0.01em; text-shadow: 0 10px 0 rgba(0,0,0,.45), 0 0 50px rgba(229,56,59,.45); }
+  .tape { font-family: Anton; text-transform: uppercase; color: #111; background: var(--tape); padding: .14em .6em .1em; letter-spacing: .01em; box-shadow: 0 8px 0 rgba(0,0,0,.3); line-height: 1; }
+  .stamp { font-family: Anton; text-transform: uppercase; color: var(--red-disc); border: .1em solid var(--red-disc); border-radius: .16em; padding: 0 .3em; line-height: 1.1; background: rgba(255,255,255,.94); }
+  svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  #grain { position: absolute; inset: -64px; pointer-events: none; mix-blend-mode: overlay; opacity: .22;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.25'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>"); }
+  #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+</style>
+<script src="iconset.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<div id="grain"></div>
+<div id="vig"></div>
+<script>
+  const q = new URLSearchParams(location.search), v = q.get('v') || 'a', V = (q.get('f') || 'h') === 'v';
+  const WW = V ? 1080 : 1280, HH = V ? 1920 : 720;
+  document.body.style.width = WW + 'px'; document.body.style.height = HH + 'px';
+  const page = document.getElementById('page');
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+  const RED = tok('red'), DISC = tok('red-disc'), YELLOW = tok('yellow'), GREEN = tok('green'), N2 = tok('navy-2'), N3 = tok('navy-3'), DEEP = tok('deep'), WHITE = tok('white');
+  const spot = (at) => `radial-gradient(circle at ${at}, ${N2} 0%, ${N3} 38%, ${DEEP} 78%)`;
+  const P = (o) => Object.fromEntries(Object.entries(o).map(([k, x]) => [k, typeof x === 'number' && k !== 'zIndex' && k !== 'opacity' ? x + 'px' : x]));
+  const add = (html, css = {}, cls = 'a') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; Object.assign(d.style, P(css)); page.appendChild(d); return d; };
+  const svg = (inner, css = {}) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('width', WW); s.setAttribute('height', HH); s.innerHTML = inner; Object.assign(s.style, css); page.appendChild(s); return s; };
+  const FITS = [];
+  const fit = (el, maxW) => { FITS.push([el, maxW]); return el; };
+  const img = (src, css) => { const i = document.createElement('img'); i.src = src; Object.assign(i.style, { position: 'absolute' }, P(css)); page.appendChild(i); return i; };
+  const ICON = window.ICONSET;
+
+  const PH = (id) => 'assets/photos/' + id + '.png';
+  const G2 = '#2EE6A0', R2 = '#FF4D52';
+  const FRAME = 'assets/clips/pourb/0040.jpg';
+  // a cut-out with a thick white rim and a deep shadow (reads at 168 px)
+  const rim = (src, css) => img(src, { objectFit: 'contain', filter: 'drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 28px 34px rgba(0,0,0,.75))', ...css });
+  const glow = (x, y, r, col) => add('', { left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: `radial-gradient(circle, ${col} 0%, rgba(0,0,0,0) 70%)` });
+  const shadeBg = (pos) => { img(FRAME, { left: 0, top: 0, width: WW, height: HH, objectFit: 'cover', objectPosition: pos, filter: 'blur(3px) brightness(.38) saturate(1.2)' }); };
+  // a marker arrow + red ring drawn by hand
+  const ring = (x, y, w, h, rot = -4) => add('', { left: x, top: y, width: w, height: h, border: '9px solid ' + R2, borderRadius: '50%', transform: `rotate(${rot}deg)`, boxShadow: '0 0 24px rgba(255,77,82,.6)' });
+  const arrow = (x1, y1, x2, y2) => svg(`<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="${R2}"/></marker></defs>
+      <path d="M${x1},${y1} Q${(x1 + x2) / 2 + 60},${Math.min(y1, y2) - 70} ${x2},${y2}" stroke="${R2}" stroke-width="16" fill="none" stroke-linecap="round" marker-end="url(#ah)" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))"/>`);
+  // the shop's month on a phone — the video's own figures
+  const phone = (x, y, w, sc) => {
+    const row = (lab, val, col, big) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:${big ? 26 : 16}px 4px;border-top:2px solid #eee"><span style="font:700 ${big ? 34 : 30}px Inter;color:#333">${lab}</span><span style="font:900 ${big ? 62 : 38}px Inter;letter-spacing:-.03em;color:${col}">${val}</span></div>`;
+    add(`<div style="width:${w}px;border-radius:56px;background:#111;padding:18px;box-shadow:0 40px 80px rgba(0,0,0,.7);transform:scale(${sc});transform-origin:top left">
+        <div style="border-radius:42px;background:#fff;padding:34px 30px 30px;overflow:hidden">
+          <div style="font:800 26px Inter;color:#888;letter-spacing:.06em">CHAI SHOP · THIS MONTH</div>
+          <div style="font:900 44px Inter;color:#111;margin:6px 0 18px">Profit &amp; loss</div>
+          ${row('Chai kept', '+₹60,000', '#1A9E6E')}${row('Snacks', '+₹12,000', '#1A9E6E')}${row('Cigarettes', '+₹3,000', '#1A9E6E')}${row('Bills', '−₹38,000', '#D9363E')}
+          ${row('Profit', '₹37,000', '#111', true)}
+        </div></div>`, { left: x, top: y }, 'a grid');
+  };
+
+  const BUS = 'assets/clips/busfront/0040.jpg', ROTI = 'assets/clips/roti/0060.jpg';
+  const bgPhoto = (src, pos, b = 0.4) => img(src, { left: 0, top: 0, width: WW, height: HH, objectFit: 'cover', objectPosition: pos, filter: `brightness(${b}) saturate(1.2)` });
+  const block = (txt, css) => add(txt, { fontFamily: 'Anton', color: '#fff', background: DISC, padding: '.06em .28em .02em', borderRadius: '.08em', lineHeight: '1', boxShadow: '0 10px 0 rgba(0,0,0,.35), 0 0 40px rgba(200,16,46,.5)', ...css });
+  const INK = '#141414', GR = '#17B07C';
+  const hand = (txt, css) => add(txt, { fontFamily: 'Hand', fontWeight: 700, color: INK, lineHeight: '.95', ...css });
+  const arr = (x1, y1, cx, cy, x2, y2, col = INK, w = 4) => {
+    const a = Math.atan2(y2 - cy, x2 - cx), L = 5 * w + 6, h = (d) => `${x2 - L * Math.cos(a + d)},${y2 - L * Math.sin(a + d)}`;
+    svg(`<path d="M${x1},${y1} Q${cx},${cy} ${x2},${y2} M${h(0.5)} L${x2},${y2} L${h(-0.5)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  };
+  const scene = (src, x, y, w, h, pos) => img(src, { left: x, top: y, width: w, height: h, objectFit: 'cover', objectPosition: pos, filter: 'brightness(1.1) saturate(1.4) contrast(1.06)',
+    maskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%)', webkitMaskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%)' });
+  const cutout = (x, y, w, h) => img(PH('thali'), { left: x, top: y, width: w, height: h, objectFit: 'contain', filter: 'drop-shadow(0 14px 14px rgba(0,0,0,.35))' });
+  const tagG = (txt, css) => add(txt, { fontFamily: 'Anton', color: '#fff', background: GR, padding: '.08em .4em .04em', borderRadius: '.2em', lineHeight: '1', boxShadow: '0 8px 0 rgba(0,0,0,.18)', ...css });
+
+  if (v === 'a') {
+    // ── a: white explainer poster ───────────────────────────────────────────────────────────────────────────
+    page.style.background = '#FFFFFF';
+    page.style.backgroundImage = 'linear-gradient(rgba(20,20,40,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(20,20,40,.045) 1px, transparent 1px)';
+    page.style.backgroundSize = '28px 28px';
+    document.getElementById('vig').style.display = 'none';
+    document.getElementById('grain').style.opacity = '0.05';
+    if (V) {
+      fit(add('THE REAL MATHS OF', { left: 540, top: 150, fontFamily: 'Anton', fontSize: 118, color: INK, transform: 'translateX(-50%)' }), 1000);
+      fit(add('A HIGHWAY DHABA', { left: 540, top: 275, fontFamily: 'Anton', fontSize: 170, color: DISC, transform: 'translateX(-50%)' }), 1000);
+      add('', { left: 90, top: 470, width: 900, height: 10, borderRadius: 5, background: DISC });
+      scene(PH('counter'), -60, 480, 1200, 840, '45% 50%');
+      hand('200 plates<br>a day', { left: 60, top: 1290, fontSize: 76 });
+      arr(150, 1280, 190, 1180, 300, 1110, INK, 7);
+      cutout(560, 1300, 420, 500);
+      hand(`<span style="color:${DISC}">bus driver<br>eats FREE!</span>`, { left: 60, top: 1480, fontSize: 80 });
+      arr(400, 1560, 470, 1600, 560, 1560, DISC, 8);
+      tagG('KEEPS ₹1,85,000 / MONTH', { left: 540, top: 1700, fontSize: 82, transform: 'translateX(-50%) rotate(-2deg)', zIndex: 3 });
+    } else {
+      add('THE REAL MATHS OF', { left: 40, top: 16, fontFamily: 'Anton', fontSize: 80, color: INK });
+      add('A HIGHWAY DHABA', { left: 36, top: 100, fontFamily: 'Anton', fontSize: 120, color: DISC });
+      add('', { left: 40, top: 228, width: 720, height: 7, borderRadius: 4, background: DISC });
+      scene(PH('counter'), 200, 200, 880, 540, '45% 50%');
+      hand('200 plates<br>a day', { left: 26, top: 280, fontSize: 46 });
+      arr(150, 300, 230, 300, 300, 380);
+      cutout(1020, 40, 230, 274);
+      hand(`<span style="color:${DISC}">bus driver<br>eats FREE!</span>`, { left: 1060, top: 330, fontSize: 48 });
+      arr(1070, 360, 1020, 400, 980, 460, DISC, 5);
+      tagG('KEEPS ₹1,85,000 / MONTH', { left: 300, top: 630, fontSize: 52, transform: 'rotate(-2deg)', zIndex: 3 });
+    }
+  } else if (v === 'b') {
+    // ── b: THE BUS DRIVER EATS FREE. WHY? ───────────────────────────────────────────────────────────────────
+    page.style.background = DEEP;
+    if (V) {
+      bgPhoto(BUS, '50% 40%', 0.45);
+      add('', { left: 0, top: 0, width: WW, height: HH, background: 'linear-gradient(180deg, rgba(7,11,22,.95) 0%, rgba(7,11,22,.6) 34%, rgba(7,11,22,.2) 55%, rgba(7,11,22,.85) 100%)' });
+      fit(add('THE BUS DRIVER', { left: 60, top: 190, fontSize: 150 }, 'a big'), 960);
+      fit(add('EATS FREE.', { left: 44, top: 360, fontSize: 230, color: YELLOW }, 'a slab'), 1000);
+      glow(540, 1050, 420, 'rgba(242,194,48,.3)');
+      rim(PH('thali'), { left: 250, top: 700, width: 580, height: 690 });
+      block('WHY?', { left: 300, top: 1430, fontSize: 210, transform: 'rotate(-4deg)' });
+    } else {
+      bgPhoto(BUS, '50% 45%', 0.5);
+      add('', { left: 0, top: 0, width: WW, height: HH, background: 'linear-gradient(90deg, rgba(7,11,22,.94) 0%, rgba(7,11,22,.72) 45%, rgba(7,11,22,.1) 85%)' });
+      fit(add('THE BUS DRIVER', { left: 44, top: 40, fontSize: 110 }, 'a big'), 700);
+      fit(add('EATS FREE.', { left: 30, top: 180, fontSize: 180, color: YELLOW }, 'a slab'), 740);
+      block('WHY?', { left: 48, top: 430, fontSize: 140, transform: 'rotate(-4deg)' });
+      glow(1020, 360, 320, 'rgba(242,194,48,.32)');
+      rim(PH('thali'), { left: 820, top: 90, width: 400, height: 476 });
+    }
+  } else if (v === 'd') {
+    // ── d: the v2 hook as a poster — the real dhaba, the bus pulling in, the driver's FREE plate ──────────────
+    page.style.background = '#FFFFFF';
+    page.style.backgroundImage = 'linear-gradient(rgba(20,20,40,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(20,20,40,.045) 1px, transparent 1px)';
+    page.style.backgroundSize = '28px 28px';
+    document.getElementById('vig').style.display = 'none';
+    document.getElementById('grain').style.opacity = '0.05';
+    const stampR = (txt, css) => add(txt, { fontFamily: 'Anton', color: DISC, border: '.09em solid ' + DISC, borderRadius: '.14em', padding: '0 .25em', lineHeight: '1.1', background: 'rgba(255,255,255,.92)', ...css });
+    const busImg = (css) => img(PH('bus'), { objectFit: 'contain', filter: 'drop-shadow(0 18px 16px rgba(0,0,0,.45))', ...css });
+    if (V) {
+      fit(add('THIS DHABA FEEDS', { left: 540, top: 150, fontFamily: 'Anton', fontSize: 130, color: INK, transform: 'translateX(-50%)' }), 1000);
+      fit(add('BUS DRIVERS FREE', { left: 540, top: 290, fontFamily: 'Anton', fontSize: 150, color: DISC, transform: 'translateX(-50%)' }), 1000);
+      add('', { left: 90, top: 478, width: 900, height: 10, borderRadius: 5, background: DISC });
+      scene(PH('nh53'), -40, 500, 1160, 1060, '60% 50%');
+      hand('this dhaba', { left: 60, top: 570, fontSize: 92 });
+      arr(290, 680, 400, 830, 520, 968, '#FFFFFF', 24);
+      arr(290, 680, 400, 830, 520, 968, INK, 12);
+      busImg({ left: 540, top: 1090, width: 500, height: 391 });
+      cutout(60, 1180, 330, 393);
+      arr(580, 1240, 480, 1260, 400, 1330, '#FFFFFF', 21);
+      arr(580, 1240, 480, 1260, 400, 1330, DISC, 11);
+      stampR('FREE', { left: 130, top: 1060, fontSize: 104, transform: 'rotate(-10deg)' });
+      tagG('STILL KEEPS <span style="font-size:1.22em;-webkit-text-stroke:.03em #fff;letter-spacing:.01em;vertical-align:-.04em">₹1,85,000</span> / MONTH', { left: 540, top: 1630, fontSize: 64, transform: 'translateX(-50%) rotate(-2deg)', zIndex: 3 });
+    } else {
+      add('THIS DHABA FEEDS', { left: 40, top: 18, fontFamily: 'Anton', fontSize: 84, color: INK });
+      add('BUS DRIVERS FREE', { left: 36, top: 106, fontFamily: 'Anton', fontSize: 104, color: DISC });
+      add('', { left: 40, top: 222, width: 650, height: 7, borderRadius: 4, background: DISC });
+      scene(PH('nh53'), 280, 120, 1000, 620, '60% 50%');
+      busImg({ left: 860, top: 330, width: 360, height: 282 });
+      cutout(470, 380, 200, 238);
+      arr(870, 400, 760, 420, 680, 470, '#FFFFFF', 14);
+      arr(870, 400, 760, 420, 680, 470, DISC, 7);
+      stampR('FREE', { left: 470, top: 300, fontSize: 70, transform: 'rotate(-10deg)' });
+      tagG('STILL KEEPS <span style="font-size:1.22em;-webkit-text-stroke:.03em #fff;letter-spacing:.01em;vertical-align:-.04em">₹1,85,000</span> / MONTH', { left: 40, top: 600, fontSize: 44, transform: 'rotate(-2deg)', zIndex: 3 });
+    }
+  } else {
+    // ── c: ₹9 LAKH SOLD → ₹1,85,000 KEPT? ──────────────────────────────────────────────────────────────────────
+    page.style.background = DEEP;
+    if (V) {
+      bgPhoto(ROTI, '50% 50%', 0.42);
+      add('', { left: 0, top: 0, width: WW, height: HH, background: 'linear-gradient(180deg, rgba(7,11,22,.96) 0%, rgba(7,11,22,.8) 40%, rgba(7,11,22,.2) 62%, rgba(7,11,22,.85) 100%)' });
+      add('ONE HIGHWAY DHABA', { left: 60, top: 190, fontSize: 80, transform: 'rotate(-2deg)' }, 'a tape');
+      fit(add('₹9 LAKH SOLD', { left: 60, top: 330, fontSize: 150 }, 'a big'), 960);
+      fit(add('₹1,85,000', { left: 40, top: 500, fontSize: 250, color: YELLOW }, 'a slab'), 1000);
+      fit(add('KEPT?', { left: 60, top: 735, fontSize: 190 }, 'a big'), 960);
+      glow(540, 1380, 420, 'rgba(242,194,48,.3)');
+      rim(PH('thali'), { left: 280, top: 1010, width: 520, height: 620 });
+    } else {
+      bgPhoto(ROTI, '50% 55%', 0.48);
+      add('', { left: 0, top: 0, width: WW, height: HH, background: 'linear-gradient(90deg, rgba(7,11,22,.94) 0%, rgba(7,11,22,.72) 45%, rgba(7,11,22,.1) 85%)' });
+      fit(add('₹9 LAKH SOLD', { left: 44, top: 50, fontSize: 112 }, 'a big'), 700);
+      fit(add('₹1,85,000', { left: 30, top: 190, fontSize: 200, color: YELLOW }, 'a slab'), 760);
+      fit(add('KEPT?', { left: 46, top: 430, fontSize: 140 }, 'a big'), 600);
+      glow(1020, 360, 320, 'rgba(242,194,48,.32)');
+      rim(PH('thali'), { left: 830, top: 100, width: 390, height: 464 });
+    }
+  }
+
+  (async () => {
+    for (const f of ['900 100px Inter', '100px Slab', '100px Anton', 'italic 600 100px Playfair', '700 100px Hand']) await document.fonts.load(f);
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.decode()));
+    for (const [el, maxW] of FITS) {
+      let s = parseFloat(el.style.fontSize);
+      while (el.scrollWidth > maxW && s > 20) { s -= 2; el.style.fontSize = s + 'px'; }
+    }
+    window.BOXES = [...page.querySelectorAll('.a')].filter((e) => e.textContent.trim()).map((e) => {
+      const r = e.getBoundingClientRect();
+      return [e.textContent.trim().slice(0, 18), Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)];
+    });
+    window.READY = true;
+  })();
+</script>
+</body>
+</html>

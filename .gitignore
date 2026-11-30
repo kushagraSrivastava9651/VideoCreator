@@ -1,5 +1,5 @@
 # Render scratch: transcript, audio stems, frames, previews and the raw render (rebuilt by `wb build`)
-processing/*/build/
+*/processing/*/build/
 
 # Python bytecode
 __pycache__/
@@ -9,3 +9,16 @@ __pycache__/
 
 # Claude Code per-machine settings
 .claude/settings.local.json
+
+# Voice: per-line takes cache (rebuilt by voice-clone/say.py)
+*/output/*/lines/
+
+# Footage downloads for `cs clip` (re-downloadable from the source page in photos/credits.json)
+*/processing/*/photos/raw/clips/
+
+# Renders and scratch (tens of GB, rebuilt by the tools)
+*/processing/
+*/output/
+
+# macOS
+.DS_Store

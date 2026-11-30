@@ -1,0 +1,8 @@
+{
+  "channel": "DhanHelp",
+  "handle": "@dhanhelp",
+  "tagline": "Smart Personal Finance, Made Simple.",
+  "cta": "Follow DhanHelp for money explained simply.",
+  "disclaimer": "Educational content, not financial advice. Returns are never guaranteed; talk to a SEBI-registered adviser about your own money.",
+  "colors": { "background": "#0e0e11", "character": "#ECE5D3", "money_in": "#7BE38A", "gold": "#F5C542", "fix": "#4FC3F7", "problem": "#FF4545", "warmth": "#FFB547", "follow": "#34E0C0" }
+}

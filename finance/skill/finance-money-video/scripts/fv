@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# finance-money-video: the one command for the finance channel's videos (DhanHelp, money explained in dark 2D).
+#   fv new <name> [--audio f] [--script f] [--landscape] [--draft]   set up processing/<name>, transcribe, print the timed transcript
+#   fv check <name>                    build scenes.js headless + smoke-render 5 frames (≈3 s)
+#   fv preview <name> <times|every:N>  contact sheets of stills → processing/<name>/build/preview-*.jpg
+#   fv build <name> [--scale 1]        music + effects + full render → output/<name>/<name>.mp4  (4K unless --scale 1)
+#   fv still <name> <t> [--as thumb]   one 4K still → output/<name>/<as>.png  (a frame of the video)
+#   fv thumbs <name> [--landscape]     designed thumbnails from processing/<name>/src/thumbs.js → output/<name>/thumbnails/{a,b,c}.png
+#                                      + feed-check.png; variant a becomes output/<name>/thumb.png
+# <name> is a project in finance/processing/, or a path to one.
+set -euo pipefail
+SKILL="$(cd "$(dirname "$0")/.." && pwd)"
+WS="$(cd "$SKILL/../.." && pwd)"                      # the finance/ workspace
+export PENCIL_HOME="${PENCIL_HOME:-$HOME/.cache/pencil-explainer}"
+export HV_SKILL="$SKILL" HV_WS="$WS"
+PY="$PENCIL_HOME/venv/bin/python"
+cmd="${1:-help}"; shift || true
+ready() { [ -x "$PY" ] && [ -d "$PENCIL_HOME/node_modules/playwright" ] || bash "$SKILL/scripts/setup.sh"; }
+proj() { if [ -d "$1" ]; then (cd "$1" && pwd); else echo "$WS/processing/$1"; fi; }
+case "$cmd" in
+  setup)   bash "$SKILL/scripts/setup.sh" ;;
+  new)     ready; exec "$PY" "$SKILL/scripts/new_project.py" "$@" ;;
+  check)   ready; P="$(proj "${1:?name}")"; cd "$P" && exec node src/render.mjs --events ;;
+  preview) ready; P="$(proj "${1:?name}")"; shift; exec "$PY" "$SKILL/scripts/preview.py" "$P" "$@" ;;
+  build)   ready; P="$(proj "${1:?name}")"; shift; exec "$PY" "$SKILL/scripts/build.py" "$P" "$@" ;;
+  still)   ready; P="$(proj "${1:?name}")"; shift; exec "$PY" "$SKILL/scripts/still.py" "$P" "$@" ;;
+  thumbs)  ready; P="$(proj "${1:?name}")"; name="$(basename "$P")"; shift
+           if [ ! -f "$P/src/thumbs.js" ]; then cp "$SKILL/assets/templates/thumbs.js" "$P/src/thumbs.js"
+             echo "copied the template to $P/src/thumbs.js — write the three covers for this video, then run fv thumbs $name again"; exit 0; fi
+           TP="$WS/processing/$name--thumbs"; rm -rf "$TP" "$WS/output/$name--thumbs"
+           printf 'Cover a for the thumbnail.\nCover b for the thumbnail.\nCover c for the thumbnail.\n' > "$WS/processing/.thumbs-script.txt"
+           "$PY" "$SKILL/scripts/new_project.py" "$name--thumbs" --draft --script "$WS/processing/.thumbs-script.txt" --tail 1 "$@" >/dev/null
+           rm -f "$WS/processing/.thumbs-script.txt"
+           cp "$P/src/thumbs.js" "$TP/src/scenes.js"
+           (cd "$TP" && node src/render.mjs --events) | tail -1
+           mkdir -p "$WS/output/$name/thumbnails"
+           for vt in a:0.6 b:1.6 c:2.6; do v="${vt%%:*}"; t="${vt##*:}"
+             "$PY" "$SKILL/scripts/still.py" "$TP" "$t" --as "$v" >/dev/null; mv "$WS/output/$name--thumbs/$v.png" "$WS/output/$name/thumbnails/$v.png"; done
+           cp "$WS/output/$name/thumbnails/a.png" "$WS/output/$name/thumb.png"
+           "$PY" - "$WS/output/$name/thumbnails" <<'PYEOF'
+import sys, os
+from PIL import Image
+d = sys.argv[1]; ims = [Image.open(os.path.join(d, v + '.png')).convert('RGB') for v in 'abc']
+w = 168; tiles = [im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) for im in ims]
+H = max(t.height for t in tiles); sheet = Image.new('RGB', (len(tiles) * (w + 24) + 24, H + 48), (255, 255, 255))
+for i, t in enumerate(tiles): sheet.paste(t, (24 + i * (w + 24), 24))
+sheet.save(os.path.join(d, 'feed-check.png')); print('feed     ', os.path.join(d, 'feed-check.png'), '(how they look in the feed: every hook must read)')
+PYEOF
+           rm -rf "$TP" "$WS/output/$name--thumbs"
+           echo "thumbs    $WS/output/$name/thumbnails/{a,b,c}.png  →  thumb.png = a" ;;
+  *)       sed -n '2,10p' "$0" ;;
+esac

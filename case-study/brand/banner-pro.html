@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="tokens.css">
+<!-- DhanHelp channel banner, premium version — 2560 × 1440. Mobile-safe centre: x 507–2053, y 508–931 (1546 × 423);
+     desktop shows the full-width strip y 508–931; TV shows everything.
+     Deep navy, a faint grid, the logo's rising chart line + yellow arrow sweeping across the width, the brand lockup,
+     three content pillars, and a floating card from dhanhelp.in's SIP Calculator (its real output for ₹5,000 · 10 % · 10 yrs). -->
+<script src="../processing/personal-finance/src/iconset.js"></script>
+<style>
+  @font-face { font-family: Inter; src: url(../processing/personal-finance/src/assets/Inter.ttf); font-weight: 100 900; }
+  @font-face { font-family: Playfair; src: url(../processing/personal-finance/src/assets/PlayfairDisplay-Italic.ttf); font-weight: 400 900; font-style: italic; }
+  html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; }
+  #page { position: absolute; inset: 0; overflow: hidden; font-family: Inter; color: #F5F6FA;
+    background: radial-gradient(ellipse 1500px 700px at 46% 50%, var(--navy-2) 0%, var(--navy-3) 45%, var(--deep) 100%); }
+  #grid { position: absolute; inset: 0; opacity: .55;
+    background-image: linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px);
+    background-size: 80px 80px; -webkit-mask-image: radial-gradient(ellipse 1400px 620px at 50% 50%, #000 30%, transparent 85%); }
+  .a { position: absolute; white-space: nowrap; line-height: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 20px; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.14); font: 700 27px Inter; letter-spacing: -.01em; color: #E9ECF5; }
+  .pill svg { width: 28px; height: 28px; }
+  #card { position: absolute; left: 1676px; top: 566px; width: 366px; padding: 28px 28px 24px; box-sizing: border-box; border-radius: 28px;
+    background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.05)); border: 2px solid rgba(255,255,255,.18);
+    box-shadow: 0 40px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); backdrop-filter: blur(8px); }
+  #grain { position: absolute; inset: -64px; pointer-events: none; mix-blend-mode: overlay; opacity: .22;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.25'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>"); }
+  #guides { position: absolute; inset: 0; pointer-events: none; display: none; }
+</style>
+</head>
+<body>
+<div id="page"><div id="grid"></div></div>
+<div id="grain"></div>
+<div id="guides"></div>
+<script>
+  const page = document.getElementById('page');
+  const P = (o) => Object.fromEntries(Object.entries(o).map(([k, x]) => [k, typeof x === 'number' ? x + 'px' : x]));
+  const add = (html, css = {}, cls = 'a') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; Object.assign(d.style, P(css)); page.appendChild(d); return d; };
+  const ico = (n, col) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${(window.ICONSET || {})[n] || ''}</svg>`;
+
+  // ── the logo's motif, full width: a rising chart line (green) ending in the yellow arrow ─────────────────────────
+  // low on the left, under the lockup, then climbing through the right of the strip; glow + a soft area fill below it
+  const pts = [[-40, 1010], [300, 900], [520, 960], [900, 930], [1180, 975], [1480, 905], [1620, 935], [1900, 760], [2080, 820], [2300, 690], [2440, 612]];
+  const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('width', 2560); s.setAttribute('height', 1440); s.style.cssText = 'position:absolute;left:0;top:0';
+  s.innerHTML = `<defs>
+      <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#17B07C" stop-opacity=".35"/><stop offset=".55" stop-color="#22C58E" stop-opacity=".8"/><stop offset="1" stop-color="#2FD39A"/></linearGradient>
+      <linearGradient id="ar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22C58E" stop-opacity=".16"/><stop offset="1" stop-color="#22C58E" stop-opacity="0"/></linearGradient>
+      <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+        <path d="${d} L 2620 560 L 2620 1440 L -40 1440 Z" fill="url(#ar)" opacity=".6"/>
+    <path d="${d}" fill="none" stroke="#22C58E" stroke-width="22" stroke-linejoin="round" opacity=".35" filter="url(#glow)"/>
+    <path d="${d}" fill="none" stroke="url(#ln)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="translate(2440 612) rotate(-29)"><path d="M -10 -46 L 60 0 L -10 46 Z" fill="#F2C230"/></g>
+    ${[[1900, 760], [2300, 690]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="#0F1A3A" stroke="#2FD39A" stroke-width="6"/>`).join('')}`;
+  page.appendChild(s);
+
+  // ── the logo (vector redraw of input/dhanhelplogo.png) ─────────────────────────────────────────────────────────
+  add(`<svg width="196" height="196" viewBox="0 0 48 48">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FD39A"/><stop offset="1" stop-color="#17B07C"/></linearGradient></defs>
+      <rect width="48" height="48" rx="11" fill="#0D1627"/><rect x=".5" y=".5" width="47" height="47" rx="10.5" fill="none" stroke="rgba(255,255,255,.16)"/>
+      <path d="M12.5 11 H25 C33 11 36 17.5 36 24 C36 31 31 37 24 37 H12.5 Z" fill="url(#g)"/>
+      <path d="M11 28.6 L18 21.6 L22.6 25.9 L30.2 18.6" fill="none" stroke="#0D1627" stroke-width="2.8"/>
+      <path d="M29.6 19.4 L38.6 10.6" stroke="#FBBF24" stroke-width="4.2"/><path d="M32.4 8 L41.4 8 L41.4 17 Z" fill="#FBBF24"/></svg>`,
+    { left: 568, top: 560, filter: 'drop-shadow(0 20px 36px rgba(0,0,0,.5))' }).id = 'logo';
+
+  // ── lockup: name, the promise, the three pillars ───────────────────────────────────────────────────────────────
+  add('Dhan<span style="color:#F2C230">Help</span>', { left: 800, top: 556, fontWeight: '900', fontSize: 148, letterSpacing: '-0.045em' }).id = 'name';
+  add('Real case studies behind <span style="font-family:Playfair;font-style:italic;font-weight:600;color:#F2C230">big money.</span>',
+    { left: 806, top: 718, fontWeight: '700', fontSize: 50, letterSpacing: '-0.02em', color: '#E9ECF5' }).id = 'tag';
+  add(`<span class="pill">${ico('play', '#F2C230')}Case studies</span><span class="pill">${ico('indian-rupee', '#2FD39A')}Money rules</span><span class="pill">${ico('calculator', '#F7F5F0')}Free calculators</span>`,
+    { left: 804, top: 812, display: 'flex', gap: '14px' }).id = 'pills';
+
+  // ── the product hook: dhanhelp.in's SIP Calculator, as a floating card ─────────────────────────────────────────
+  const card = document.createElement('div'); card.id = 'card';
+  const spark = [[0, 92], [40, 88], [80, 82], [120, 74], [160, 63], [200, 50], [240, 34], [280, 14], [316, 0]];
+  const sp = spark.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+  card.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <span style="font:800 17px Inter;color:#AEB6CC;letter-spacing:.05em;white-space:nowrap;margin-right:12px">SIP CALCULATOR</span>
+      <span style="font:700 20px Inter;color:#0D1426;background:#F2C230;border-radius:999px;padding:6px 14px">dhanhelp.in</span></div>
+    <div style="font:500 22px Inter;color:#AEB6CC;margin-top:22px">₹5,000 a month · 10 years</div>
+    <div style="font:900 60px Inter;letter-spacing:-.04em;margin-top:6px">₹10,32,760</div>
+    <svg width="310" height="92" viewBox="-4 -6 324 104" style="display:block;margin-top:14px;overflow:visible">
+      <defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FD39A" stop-opacity=".35"/><stop offset="1" stop-color="#2FD39A" stop-opacity="0"/></linearGradient></defs>
+      <path d="${sp} L 316 96 L 0 96 Z" fill="url(#cf)"/><path d="${sp}" fill="none" stroke="#2FD39A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="316" cy="0" r="7" fill="#2FD39A"/></svg>`;
+  page.appendChild(card);
+
+  (async () => {
+    await document.fonts.load('900 100px Inter'); await document.fonts.load('600 100px Playfair'); await document.fonts.ready;
+    const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
+    window.BOXES = { logo: box('logo'), name: box('name'), tag: box('tag'), pills: box('pills'), card: box('card') };
+    if (location.search.includes('guides')) {
+      const g = document.getElementById('guides'); g.style.display = 'block';
+      g.innerHTML = `<div style="position:absolute;left:0;right:0;top:508px;height:423px;border-top:4px dashed #0ff;border-bottom:4px dashed #0ff"></div>
+        <div style="position:absolute;left:507px;width:1546px;top:508px;height:423px;outline:6px solid #f0f"></div>`;
+    }
+    window.READY = true;
+  })();
+</script>
+</body>
+</html>

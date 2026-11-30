@@ -1,0 +1,8 @@
+{
+  "channel": "TBD — health channel name",
+  "handle": "@tbd",
+  "tagline": "Little Habits, Big Changes!",
+  "cta": "Follow for more daily health tips.",
+  "disclaimer": "Educational content, not medical advice. Talk to a doctor about your own health.",
+  "colors": { "background": "#0e0e11", "character": "#ECE5D3", "fix": "#4FC3F7", "problem": "#FF4545", "warmth": "#FFB547", "follow": "#34E0C0" }
+}

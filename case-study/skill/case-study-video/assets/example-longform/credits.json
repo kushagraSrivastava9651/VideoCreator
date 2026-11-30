@@ -1,0 +1,294 @@
+{
+ "bse": {
+  "file": "assets/photos/bse.png",
+  "from": "https://commons.wikimedia.org/wiki/File:BSE_building_at_Dalal_Street.JPG",
+  "credit": "BSEINDIA",
+  "licence": "CC BY-SA 3.0"
+ },
+ "tanker": {
+  "file": "assets/photos/tanker.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Solomon_Sea_(oil_tanker),_in_the_Solent,_England.jpg",
+  "credit": "ITookSomePhotos",
+  "licence": "CC BY-SA 4.0"
+ },
+ "tanker2": {
+  "file": "assets/photos/tanker2.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Chemical_Oil_Products_Tanker_%27Stolt_Petrel%27_-_North_sea_-_Netherlands_(29132081475).jpg",
+  "credit": "Frans Berkelaar",
+  "licence": "CC BY 2.0"
+ },
+ "refinery": {
+  "file": "assets/photos/refinery.png",
+  "from": "https://commons.wikimedia.org/wiki/File:The_Essar_Oil_Refinery.jpg",
+  "credit": "Abhisek Sarda",
+  "licence": "CC BY 2.0"
+ },
+ "usdfan": {
+  "file": "assets/photos/usdfan.png",
+  "from": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+  "credit": "Milad Mosapoor",
+  "licence": "Public domain"
+ },
+ "rupees": {
+  "file": "assets/photos/rupees.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Indian_100_and_2000_rupee_notes_(32190943222).jpg",
+  "credit": "Monito - Money Transfer Comparison",
+  "licence": "CC BY 2.0"
+ },
+ "modi": {
+  "file": "assets/photos/modi.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat,_Shri_Narendra_Damodardas_Modi_in_December_2025.jpg",
+  "credit": "Prime Minister's Office",
+  "licence": "GODL-India"
+ },
+ "fed": {
+  "file": "assets/photos/fed.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg",
+  "credit": "Federalreserve",
+  "licence": "Public domain"
+ },
+ "fomc": {
+  "file": "assets/photos/fomc.png",
+  "from": "https://commons.wikimedia.org/wiki/File:CY_FOMC_031814-3066_(13272861314).jpg",
+  "credit": "Federalreserve",
+  "licence": "Public domain"
+ },
+ "nysefloor": {
+  "file": "assets/photos/nysefloor.png",
+  "from": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_trading_floor_on_Wall_Street,_New_York,_New_York_LCCN2011634218.tif",
+  "credit": "Carol M. Highsmith",
+  "licence": "Public domain"
+ },
+ "wafer": {
+  "file": "assets/photos/wafer.png",
+  "from": "https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg",
+  "credit": "Rob Bulmahn",
+  "licence": "CC BY 2.0"
+ },
+ "cleanroom": {
+  "file": "assets/photos/cleanroom.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Silicon_wafer_researcher.jpg",
+  "credit": "U.S. Department of Energy",
+  "licence": "Public domain"
+ },
+ "gpus": {
+  "file": "assets/photos/gpus.png",
+  "from": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_004.png",
+  "credit": "极客湾Geekerwan",
+  "licence": "CC BY 3.0"
+ },
+ "datacenter": {
+  "file": "assets/photos/datacenter.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg",
+  "credit": "PiDatacenters",
+  "licence": "CC BY-SA 4.0"
+ },
+ "nse": {
+  "file": "assets/photos/nse.png",
+  "from": "https://commons.wikimedia.org/wiki/File:NSE_Building_2.jpg",
+  "credit": "BloombergQuint",
+  "licence": "CC BY-SA 4.0"
+ },
+ "port": {
+  "file": "assets/photos/port.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Dakshin_Bharat_Gateway_Terminal_of_V.O._Chidambaranar_Port_Authority.jpg",
+  "credit": "V.O. Chidambaranar Port Authority",
+  "licence": "GODL-India"
+ },
+ "lpg": {
+  "file": "assets/photos/lpg.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Cylinder,gas,_LPG,bharat,Tamil_Nadu457.jpeg",
+  "credit": "தகவலுழவன்",
+  "licence": "CC BY-SA 3.0"
+ },
+ "seoul": {
+  "file": "assets/photos/seoul.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Yeouido_view_20240528.jpg",
+  "credit": "Ox1997cow",
+  "licence": "CC BY-SA 4.0"
+ },
+ "treasury": {
+  "file": "assets/photos/treasury.png",
+  "from": "https://commons.wikimedia.org/wiki/File:United_States_Treasury_Washington_DC_5383075936_o.jpg",
+  "credit": "Tony Webster",
+  "licence": "CC BY-SA 3.0"
+ },
+ "nasdaq": {
+  "file": "assets/photos/nasdaq.png",
+  "from": "https://commons.wikimedia.org/wiki/File:NASA_Mars_Perseverance_on_Nasdaq_MarketSite_(NHQ202102180119).jpg",
+  "credit": "NASA Headquarters / NASA/Emma Howells",
+  "licence": "Public domain"
+ },
+ "capitol": {
+  "file": "assets/photos/capitol.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Capitol_Building_Full_View.jpg",
+  "credit": "Noclip",
+  "licence": "Public domain"
+ },
+ "mumbai": {
+  "file": "assets/photos/mumbai.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Mumbai_Night_City_(18219784390).jpg",
+  "credit": "Skye Vidur",
+  "licence": "CC BY-SA 2.0"
+ },
+ "hdfc": {
+  "file": "assets/photos/hdfc.png",
+  "from": "https://commons.wikimedia.org/wiki/File:HDFC_Bank,_Hathibarkala_Branch.jpg",
+  "credit": "Openbook10",
+  "licence": "CC BY-SA 4.0"
+ },
+ "icici": {
+  "file": "assets/photos/icici.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Icici-bandra_kurla_complex.jpg",
+  "credit": "Wikimedia Commons contributor",
+  "licence": "CC BY 3.0"
+ },
+ "airport": {
+  "file": "assets/photos/airport.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Tiruchirappalli_International_Airport_Departure_Gate.jpg",
+  "credit": "SamuelDutta",
+  "licence": "CC BY 4.0"
+ },
+ "hormuz": {
+  "file": "assets/photos/hormuz.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_(MODIS_2020-12-04).jpg",
+  "credit": "MODIS Land Rapid Response Team, NASA GSFC",
+  "licence": "Public domain"
+ },
+ "axis": {
+  "file": "assets/photos/axis.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Axis_Bank,_Temple_Road,_Mysore.jpg",
+  "credit": "Christopher J. Fynn",
+  "licence": "CC BY-SA 4.0"
+ },
+ "gasstation": {
+  "file": "assets/photos/gasstation.png",
+  "from": "https://commons.wikimedia.org/wiki/File:Gas_Prices_on_June_5,_2022_in_Eugene,_Oregon.jpg",
+  "credit": "Rick Obst",
+  "licence": "CC BY 2.0"
+ },
+ "clip:strike_hook": {
+  "file": "assets/clips/strike_hook/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:U.S._Forces_Launch_Operation_Epic_Fury.webm",
+  "credit": "U.S. Central Command Public Affairs",
+  "licence": "Public domain",
+  "cut": "22.5–29.5 s"
+ },
+ "clip:strike_war": {
+  "file": "assets/clips/strike_war/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:U.S._Forces_Launch_Operation_Epic_Fury.webm",
+  "credit": "U.S. Central Command Public Affairs",
+  "licence": "Public domain",
+  "cut": "52.5–56 s"
+ },
+ "clip:strike_fire": {
+  "file": "assets/clips/strike_fire/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:U.S._Forces_Launch_Operation_Epic_Fury.webm",
+  "credit": "U.S. Central Command Public Affairs",
+  "licence": "Public domain",
+  "cut": "42.5–47.5 s"
+ },
+ "clip:jets": {
+  "file": "assets/clips/jets/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:U.S._Forces_Launch_Operation_Epic_Fury.webm",
+  "credit": "U.S. Central Command Public Affairs",
+  "licence": "Public domain",
+  "cut": "3–8 s"
+ },
+ "clip:july": {
+  "file": "assets/clips/july/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:U_S_Forces_Complete_New_Round_of_Retaliatory_Strikes_Against_Iran_(1013909).webm",
+  "credit": "U.S. Central Command",
+  "licence": "Public domain",
+  "cut": "0.5–5 s"
+ },
+ "website": {
+  "file": "assets/photos/website.png",
+  "from": "brand/sheet-assets/website-sip.png",
+  "credit": "DhanHelp",
+  "licence": "own work"
+ },
+ "clip:mumbai_aerial": {
+  "file": "assets/clips/mumbai_aerial/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:Mumbai_Melange.webm",
+  "credit": "TheIncendiaryFilms",
+  "licence": "CC BY 3.0",
+  "cut": "5–10 s"
+ },
+ "clip:sealink": {
+  "file": "assets/clips/sealink/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:Mumbai_Melange.webm",
+  "credit": "TheIncendiaryFilms",
+  "licence": "CC BY 3.0",
+  "cut": "65.5–71.5 s"
+ },
+ "clip:mumbai_street": {
+  "file": "assets/clips/mumbai_street/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:Street_in_Mumbai_(video)_01.webm",
+  "credit": "Nicolas Vigier",
+  "licence": "CC0",
+  "cut": "1.5–9.5 s"
+ },
+ "clip:mumbai_traffic": {
+  "file": "assets/clips/mumbai_traffic/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:Street_in_Mumbai_(video)_02.webm",
+  "credit": "Nicolas Vigier",
+  "licence": "CC0",
+  "cut": "30–38 s"
+ },
+ "clip:seoul_view": {
+  "file": "assets/clips/seoul_view/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:View-of-Seoul-from63-Building-2019-7-27.webm",
+  "credit": "Nesnad",
+  "licence": "CC BY-SA 4.0",
+  "cut": "0.3–8.3 s"
+ },
+ "clip:tanker_close": {
+  "file": "assets/clips/tanker_close/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:20200423_-_Oil_Tankers_sit_off_the_coast_of_Southern_California.webm",
+  "credit": "Aidan Cooney, U.S. Coast Guard district 11 PADET Los Angeles",
+  "licence": "Public domain",
+  "cut": "9–16 s"
+ },
+ "clip:tankers_wide": {
+  "file": "assets/clips/tankers_wide/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:20200423_-_Oil_Tankers_sit_off_the_coast_of_Southern_California.webm",
+  "credit": "Aidan Cooney, U.S. Coast Guard district 11 PADET Los Angeles",
+  "licence": "Public domain",
+  "cut": "3.5–8.5 s"
+ },
+ "clip:manhattan": {
+  "file": "assets/clips/manhattan/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:Aerial_views_of_Downtown_Manhattan,_New_York_City,_USA_at_night_including_Battery_Park,_Freedom_Tower,_Wall_Street,_The_Oculus,_West_Side_Highway_and_Hudson_River.webm",
+  "credit": "the Dronalist",
+  "licence": "CC BY 3.0",
+  "cut": "160–168 s"
+ },
+ "clip:fab_robot": {
+  "file": "assets/clips/fab_robot/",
+  "kind": "footage",
+  "from": "https://commons.wikimedia.org/wiki/File:How_ST_designs_and_manufactures_semiconductor_devices.webm",
+  "credit": "STMicroelectronics",
+  "licence": "CC BY 3.0",
+  "cut": "110.3–114.8 s"
+ },
+ "clip:sipcap": {
+  "file": "assets/clips/sipcap/",
+  "from": "https://dhanhelp.in/sip",
+  "credit": "DhanHelp (screen capture of dhanhelp.in)",
+  "licence": "own work"
+ }
+}
